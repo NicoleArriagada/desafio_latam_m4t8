@@ -126,6 +126,9 @@ export default Pizza;
 */
 // src/pages/Pizza.jsx
 // src/pages/Pizza.jsx
+
+
+/*
 import { useEffect, useState } from "react";
 
 const Pizza = () => {
@@ -178,5 +181,64 @@ const Pizza = () => {
   );
 };
 
-export default Pizza;
+export default Pizza;*/
 
+// src/pages/Pizza.jsx
+
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+
+const Pizza = () => {
+  const [pizza, setPizza] = useState(null);
+  const { id } = useParams();
+
+  useEffect(() => {
+    const getPizzaDetails = async () => {
+      try {
+        const response = await fetch(`http://localhost:5000/api/pizzas/${id}`);
+        const data = await response.json();
+        setPizza(data);
+      } catch (error) {
+        console.error("Error al obtener los detalles de la pizza:", error);
+      }
+    };
+    
+    if (id) {
+      getPizzaDetails();
+    }
+  }, [id]);
+
+  if (!pizza) {
+    return <div className="text-center mt-5">Cargando...</div>;
+  }
+
+  return (
+    <div className="container mt-5">
+      <div className="row">
+        <div className="col-md-6">
+          <img src={pizza.image} alt={pizza.name} className="img-fluid" />
+        </div>
+        <div className="col-md-6">
+          <h2>{pizza.name}</h2>
+          <p>
+            <strong>Precio:</strong> ${pizza.price}
+          </p>
+          <p>
+            <strong>Descripción:</strong> {pizza.description}
+          </p>
+          <p>
+            <strong>Ingredientes:</strong>
+          </p>
+          <ul>
+            {pizza.ingredients.map((ingredient, index) => (
+              <li key={index}>{ingredient}</li>
+            ))}
+          </ul>
+          <button className="btn btn-success">Añadir al carrito</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Pizza;

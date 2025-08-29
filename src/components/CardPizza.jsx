@@ -51,9 +51,10 @@ const CardPizza = ({ pizza }) => {
   );
 };
 
-export default CardPizza;*/
+export default CardPizza;
 
 // src/components/CardPizza.jsx
+--
 import React from 'react';
 import { formatPrice } from '../helpers/formatPrice'; // Asumiendo que usas este helper
 
@@ -81,6 +82,22 @@ const CardPizza = ({ pizza }) => {
   );
 };
 
+export default CardPizza;*/
+
+// src/components/CardPizza.jsx
+
+import { Link } from 'react-router-dom';
+
+const CardPizza = ({ pizza }) => {
+  return (
+    <div className="card">
+      {/* Puedes agregar aquí otros elementos como la imagen, el nombre, etc. */}
+      
+      <Link to={`/pizza/${pizza.id}`} className="btn btn-primary">
+        Ver detalles
+      </Link>
+    </div>
+  );
+};
+
 export default CardPizza;
-
-
