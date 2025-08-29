@@ -1,4 +1,5 @@
 
+/*
 import { useState } from "react";
 import { Form, Button, Alert, Container } from "react-bootstrap";
 
@@ -46,6 +47,52 @@ const LoginPage = () => {
       </Form>
     </Container>
   );
+};
+
+export default LoginPage;
+*/
+import { useState, useContext } from "react";
+import { Form, Button, Alert, Container } from "react-bootstrap";
+import { UserContext } from '../context/UserContext';
+
+const LoginPage = () => {
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [message, setMessage] = useState({ type: "", text: "" });
+  const { login } = useContext(UserContext); // Get the login function from context
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  };
+
+  const handleSubmit = async (e) => { // Make the function async
+    e.preventDefault();
+    const { email, password } = form;
+
+    // Remove local validation since the backend will handle it
+    // for now, keep it simple and just call the login function
+    await login(email, password);
+  };
+
+  return (
+    <Container className="my-5" style={{ maxWidth: "500px" }}>
+      <h2>Login</h2>
+      {message.text && <Alert variant={message.type}>{message.text}</Alert>}
+      <Form onSubmit={handleSubmit}>
+        <Form.Group className="mb-3">
+          <Form.Label>Email</Form.Label>
+          <Form.Control type="email" placeholder="Enter your email" name="email" value={form.email} onChange={handleChange} />
+        </Form.Group>
+
+        <Form.Group className="mb-3">
+          <Form.Label>Password</Form.Label>
+          <Form.Control type="password" placeholder="Enter your password" name="password" value={form.password} onChange={handleChange} />
+        </Form.Group>
+
+        <Button variant="primary" type="submit">Login</Button>
+      </Form>
+    </Container>
+  );
 };
 
 export default LoginPage;

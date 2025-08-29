@@ -72,15 +72,15 @@ export default Navbar;*/
 
 // src/components/Navbar.jsx
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { Nav, Navbar as BsNavbar, Container } from 'react-bootstrap';
+import { Nav, Navbar as BsNavbar, Container, Button } from 'react-bootstrap'; // Agregamos Button
 import { formatPrice } from '../helpers/formatPrice';
 import { Link } from "react-router-dom";
-import { useContext } from 'react'; // Importamos el hook useContext
-import { UserContext } from '../context/UserContext'; // Importamos el UserContext
+import { useContext } from 'react';
+import { UserContext } from '../context/UserContext';
 
 const Navbar = () => {
   const total = 25000;
-  const { token, logout } = useContext(UserContext); // Obtenemos el token y la función logout del contexto
+  const { token, logout } = useContext(UserContext);
 
   return (
     <BsNavbar bg="dark" variant="dark" expand="lg">
@@ -91,7 +91,9 @@ const Navbar = () => {
           {token ? (
             <>
               <Nav.Link as={Link} to="/profile">🔓 Profile</Nav.Link>
-              <Nav.Link onClick={logout}>🔒 Logout</Nav.Link> {/* El botón de logout ahora ejecuta la función */}
+              <Button variant="link" onClick={logout} style={{ textDecoration: 'none', color: 'rgba(255, 255, 255, 0.55)' }}>
+                🔒 Logout
+              </Button>
             </>
           ) : (
             <>
